@@ -1,0 +1,50 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.filter-tab {
+  padding: 6px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-light);
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.filter-tab:hover { color: var(--ink); }
+
+.filter-tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.clear-btn {
+  font-size: 12px;
+  color: var(--ink-light);
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.clear-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

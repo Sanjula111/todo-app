@@ -1,0 +1,14 @@
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-empty {
+  text-align: center;
+  padding: 32px;
+  color: var(--ink-light);
+  font-size: 14px;
+  font-style: italic;
+}

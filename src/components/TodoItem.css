@@ -1,0 +1,147 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, border-color 0.2s, opacity 0.26s, transform 0.26s;
+  animation: slideIn 0.3s ease both;
+}
+
+.todo-item:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: #d0c7ba;
+}
+
+.todo-item.done {
+  opacity: 0.55;
+}
+
+.todo-item.removing {
+  opacity: 0;
+  transform: translateX(20px) scale(0.97);
+}
+
+/* Checkbox */
+.check-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+  background: transparent;
+}
+
+.check-btn:hover { border-color: var(--gold); }
+
+.check-btn.checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.check-icon {
+  font-size: 13px;
+  color: white;
+  line-height: 1;
+  font-weight: 700;
+}
+
+/* Body */
+.item-body {
+  flex: 1;
+  min-width: 0;
+  cursor: default;
+}
+
+.item-text {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  word-break: break-word;
+  transition: text-decoration 0.2s;
+}
+
+.done .item-text {
+  text-decoration: line-through;
+  color: var(--ink-light);
+}
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.priority-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.item-date {
+  font-size: 11px;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+}
+
+/* Edit */
+.edit-input {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+  border: none;
+  border-bottom: 2px solid var(--accent);
+  background: transparent;
+  outline: none;
+  padding: 2px 0;
+}
+
+/* Actions */
+.item-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.todo-item:hover .item-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  color: var(--ink-light);
+}
+
+.action-btn.edit:hover {
+  background: rgba(212, 168, 67, 0.15);
+  color: var(--gold);
+}
+
+.action-btn.del:hover {
+  background: rgba(200, 75, 47, 0.12);
+  color: var(--accent);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
